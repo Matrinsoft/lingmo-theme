@@ -8,7 +8,7 @@ on:
 jobs:
   deb:
     runs-on: ubuntu-24.04
-    container: debian:bookworm
+    container: debian:trixie
 
     steps:
       - name: Install git
@@ -38,7 +38,7 @@ jobs:
 
   rpm:
     runs-on: ubuntu-24.04
-    container: fedora:40
+    container: fedora:44
 
     steps:
       - name: Install git
