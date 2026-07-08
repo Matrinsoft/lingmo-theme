@@ -12,7 +12,15 @@ set(SOURCES
     Theme.cpp
 )
 
-add_library(LingmoTheme SHARED ${SOURCES})
+set(PUBLIC_HEADERS
+    ${CMAKE_SOURCE_DIR}/include/LingmoTheme/Theme.h
+    ${CMAKE_SOURCE_DIR}/include/LingmoTheme/ColorPalette.h
+    ${CMAKE_SOURCE_DIR}/include/LingmoTheme/Typography.h
+    ${CMAKE_SOURCE_DIR}/include/LingmoTheme/Metrics.h
+    ${CMAKE_SOURCE_DIR}/include/LingmoTheme/Types.h
+)
+
+add_library(LingmoTheme SHARED ${SOURCES} ${PUBLIC_HEADERS})
 add_library(Lingmo::Theme ALIAS LingmoTheme)
 
 target_include_directories(LingmoTheme
