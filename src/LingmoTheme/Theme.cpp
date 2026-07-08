@@ -119,12 +119,8 @@ AnimationSpec Theme::animation(const QString &name) const
 static bool parseColor(const QJsonValue &v, QColor &out)
 {
     if (v.isString()) {
-        auto parsed = QColor::fromString(v.toString());
-        if (parsed.has_value()) {
-            out = parsed.value();
-            return true;
-        }
-        return false;
+        out = QColor::fromString(v.toString());
+        return out.isValid();
     }
     if (v.isArray()) {
         auto arr = v.toArray();
