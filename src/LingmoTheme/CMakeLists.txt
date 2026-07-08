@@ -37,6 +37,7 @@ set_target_properties(LingmoTheme PROPERTIES
     CXX_VISIBILITY_PRESET hidden
     VISIBILITY_INLINES_HIDDEN ON
     AUTOMOC               ON
+    UNITY_BUILD           OFF
 )
 
 configure_file(

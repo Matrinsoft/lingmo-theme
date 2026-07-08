@@ -9,7 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    container: debian:bookworm
+    container: debian:trixie
 
     steps:
       - name: Install git
