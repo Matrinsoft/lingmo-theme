@@ -78,7 +78,8 @@ install(FILES
     ${CMAKE_SOURCE_DIR}/include/LingmoTheme/Metrics.h
     ${CMAKE_SOURCE_DIR}/include/LingmoTheme/Types.h
     ${CMAKE_SOURCE_DIR}/include/LingmoTheme/Theme.h
-    ${CMAKE_SOURCE_DIR}/include/LingmoTheme/LingmoThemeVersion.h
+    ${CMAKE_BINARY_DIR}/include/LingmoTheme/LingmoThemeVersion.h
+    ${CMAKE_BINARY_DIR}/include/LingmoTheme/LingmoThemeExport.h
     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/LingmoTheme
 )
 
