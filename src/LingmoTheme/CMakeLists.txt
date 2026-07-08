@@ -42,7 +42,7 @@ target_link_libraries(LingmoTheme
 set_target_properties(LingmoTheme PROPERTIES
     VERSION               ${PROJECT_VERSION}
     SOVERSION             1
-    EXPORT_NAME           LingmoTheme
+    EXPORT_NAME           Theme
     DEFINE_SYMBOL         LINGMOTHEME_LIBRARY
     CXX_VISIBILITY_PRESET hidden
     VISIBILITY_INLINES_HIDDEN ON
