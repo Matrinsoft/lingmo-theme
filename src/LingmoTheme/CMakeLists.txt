@@ -60,6 +60,13 @@ configure_file(
     @ONLY
 )
 
+include(CMakePackageConfigHelpers)
+configure_package_config_file(
+    ${CMAKE_SOURCE_DIR}/cmake/LingmoThemeConfig.cmake.in
+    ${CMAKE_BINARY_DIR}/cmake/LingmoThemeConfig.cmake
+    INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/LingmoTheme
+)
+
 target_include_directories(LingmoTheme
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_BINARY_DIR}/include>
@@ -90,6 +97,6 @@ install(EXPORT LingmoThemeTargets
 )
 
 install(FILES
-    ${CMAKE_SOURCE_DIR}/cmake/LingmoThemeConfig.cmake
+    ${CMAKE_BINARY_DIR}/cmake/LingmoThemeConfig.cmake
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/LingmoTheme
 )
