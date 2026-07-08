@@ -5,7 +5,7 @@ Version:       1.0.0
 Release:       1%{?dist}
 Summary:       Lingmo Desktop - Design Token System
 
-License:       GPL-2.0-or-later
+License:       GPL-3.0-or-later
 URL:           https://lingmo.org
 Source0:       %{name}.tar.gz
 
@@ -69,5 +69,5 @@ QML module providing Lingmo Theme integration for QML applications.
 %{_libdir}/qt6/qml/LingmoTheme/
 
 %changelog
-* Wed Jul 08 2026 Lingmo Developers <dev@lingmo.org> - 1.0.0-1
+* Wed Jul 08 2026 Lingmo OS Team <team@lingmo.org> - 1.0.0-1
 - Initial release
