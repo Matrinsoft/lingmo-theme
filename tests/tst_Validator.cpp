@@ -29,7 +29,7 @@ void tst_Validator::validLightTheme()
     QVERIFY(doc.isObject());
 
     auto result = Lingmo::validateThemeJson(doc.object());
-    QVERIFY(result.valid) << qPrintable(result.errors.join(QStringLiteral("; ")));
+    QVERIFY2(result.valid, qPrintable(result.errors.join(QStringLiteral("; "))));
 }
 
 void tst_Validator::validDarkTheme()
@@ -40,7 +40,7 @@ void tst_Validator::validDarkTheme()
     QVERIFY(doc.isObject());
 
     auto result = Lingmo::validateThemeJson(doc.object());
-    QVERIFY(result.valid) << qPrintable(result.errors.join(QStringLiteral("; ")));
+    QVERIFY2(result.valid, qPrintable(result.errors.join(QStringLiteral("; "))));
 }
 
 void tst_Validator::invalidEmpty()
