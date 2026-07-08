@@ -7,7 +7,7 @@ Summary:       Lingmo Desktop - Design Token System
 
 License:       GPL-3.0-or-later
 URL:           https://lingmo.org
-Source0:       %{name}.tar.gz
+Source0:       %{name}-%{version}.tar.gz
 
 BuildRequires: cmake >= 3.21
 BuildRequires: ninja-build
