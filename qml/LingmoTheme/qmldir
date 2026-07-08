@@ -1,0 +1,3 @@
+module LingmoTheme
+plugin LingmoThemePlugin
+singleton Theme 1.0 LingmoThemeSingleton.qml

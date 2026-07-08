@@ -1,0 +1,38 @@
+# Build
+build/
+_build/
+install_dir/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Compiled
+*.o
+*.obj
+*.so
+*.dll
+*.dylib
+*.exe
+moc_*.cpp
+*.moc
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+*.cmake
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Coverage
+*.gcda
+*.gcno
+*.gcov
+coverage.info

@@ -1,0 +1,10 @@
+function(add_lingmo_test NAME)
+    add_executable(${NAME} ${NAME}.cpp)
+    target_link_libraries(${NAME} PRIVATE Lingmo::Theme Qt6::Test)
+    add_test(NAME ${NAME} COMMAND ${NAME})
+endfunction()
+
+add_lingmo_test(tst_Theme)
+add_lingmo_test(tst_ColorPalette)
+add_lingmo_test(tst_Typography)
+add_lingmo_test(tst_Metrics)

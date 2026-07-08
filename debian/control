@@ -1,0 +1,38 @@
+Source: lingmo-theme
+Section: libs
+Priority: optional
+Maintainer: Lingmo OS Team <team@lingmo.org>
+Build-Depends: debhelper-compat (= 13),
+               cmake (>= 3.21),
+               qt6-base-dev (>= 6.5),
+               qt6-declarative-dev (>= 6.5),
+               libgl1-mesa-dev
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+
+Package: liblingmotheme1
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Lingmo Desktop - Design Token System (shared library)
+ Lingmo Theme provides the design token system for the Lingmo Desktop
+ environment, including color palettes, typography, spacing, corner
+ radii, shadows, and animation specifications.
+
+Package: liblingmotheme-dev
+Architecture: any
+Section: libdevel
+Depends: liblingmotheme1 (= ${binary:Version}),
+         qt6-base-dev (>= 6.5),
+         ${misc:Depends}
+Description: Lingmo Desktop - Design Token System (development files)
+ This package contains the development headers and CMake integration
+ for Lingmo Theme.
+
+Package: qml6-module-lingmotheme
+Architecture: any
+Section: libs
+Depends: liblingmotheme1 (= ${binary:Version}),
+         qml6-module-qtqml,
+         ${shlibs:Depends}, ${misc:Depends}
+Description: Lingmo Desktop - Design Token System (QML module)
+ This package contains the QML module for Lingmo Theme.

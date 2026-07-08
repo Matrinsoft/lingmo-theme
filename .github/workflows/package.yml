@@ -1,0 +1,60 @@
+name: Package
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  deb:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq \
+            build-essential cmake debhelper dpkg-dev \
+            qt6-base-dev qt6-declarative-dev \
+            libgl1-mesa-dev
+
+      - name: Build Debian package
+        run: |
+          dpkg-buildpackage -us -uc -b
+          mkdir -p artifacts
+          mv ../*.deb ../*.buildinfo ../*.changes artifacts/ 2>/dev/null || true
+
+      - name: Upload .deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: lingmo-theme-deb
+          path: artifacts/
+
+  rpm:
+    runs-on: ubuntu-24.04
+    container: fedora:40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          dnf install -y cmake ninja-build rpm-build \
+            qt6-qtbase-devel qt6-qtdeclarative-devel \
+            mesa-libGL-devel
+
+      - name: Build RPM
+        run: |
+          mkdir -p /tmp/rpmbuild/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
+          tar czf /tmp/rpmbuild/SOURCES/lingmo-theme.tar.gz .
+          cp rpm/lingmo-theme.spec /tmp/rpmbuild/SPECS/
+          rpmbuild -ba /tmp/rpmbuild/SPECS/lingmo-theme.spec \
+            --define "_topdir /tmp/rpmbuild"
+          mkdir -p artifacts
+          cp /tmp/rpmbuild/RPMS/**/*.rpm artifacts/ 2>/dev/null || true
+
+      - name: Upload .rpm
+        uses: actions/upload-artifact@v4
+        with:
+          name: lingmo-theme-rpm
+          path: artifacts/
