@@ -214,3 +214,5 @@ bool Theme::loadFromDir(const QString &dirPath)
 }
 
 } // namespace Lingmo
+
+#include "Theme.moc"

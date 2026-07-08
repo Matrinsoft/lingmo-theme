@@ -8,13 +8,18 @@ on:
 jobs:
   deb:
     runs-on: ubuntu-24.04
+    container: debian:bookworm
+
     steps:
+      - name: Install git
+        run: apt-get update -qq && apt-get install -y -qq git
+
       - uses: actions/checkout@v4
 
       - name: Install dependencies
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq \
+          apt-get update -qq
+          apt-get install -y -qq \
             build-essential cmake debhelper dpkg-dev \
             qt6-base-dev qt6-declarative-dev \
             libgl1-mesa-dev
@@ -34,7 +39,11 @@ jobs:
   rpm:
     runs-on: ubuntu-24.04
     container: fedora:40
+
     steps:
+      - name: Install git
+        run: dnf install -y git
+
       - uses: actions/checkout@v4
 
       - name: Install dependencies
