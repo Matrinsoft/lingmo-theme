@@ -1,0 +1,3 @@
+usr/include/LingmoTheme/*.h
+usr/lib/*/cmake/LingmoTheme/*.cmake
+usr/lib/*/libLingmoTheme.so

@@ -55,7 +55,10 @@ jobs:
       - name: Build RPM
         run: |
           mkdir -p /tmp/rpmbuild/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
-          tar czf /tmp/rpmbuild/SOURCES/lingmo-theme.tar.gz .
+          cd .. && tar czf /tmp/rpmbuild/SOURCES/lingmo-theme-1.0.0.tar.gz \
+            --transform='s,^lingmo-theme,lingmo-theme-1.0.0,' \
+            lingmo-theme
+          cd lingmo-theme
           cp rpm/lingmo-theme.spec /tmp/rpmbuild/SPECS/
           rpmbuild -ba /tmp/rpmbuild/SPECS/lingmo-theme.spec \
             --define "_topdir /tmp/rpmbuild"
