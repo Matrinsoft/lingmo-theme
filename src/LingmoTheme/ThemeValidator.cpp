@@ -145,7 +145,7 @@ static void validateSpacing(const QJsonValue &v, ValidationResult &result)
     QJsonObject obj = v.toObject();
     for (auto it = obj.begin(); it != obj.end(); ++it) {
         bool ok = false;
-        int level = it.key().toInt(&ok);
+        it.key().toInt(&ok);
         if (!ok) {
             result.addWarning(QStringLiteral("spacing: key '%1' is not an integer level").arg(it.key()));
             continue;
