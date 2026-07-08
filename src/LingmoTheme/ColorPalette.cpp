@@ -48,24 +48,24 @@ bool ColorPalette::operator==(const ColorPalette &o) const
     return d->data == o.d->data;
 }
 
-#define COLOR_GETSET(T, field) \
-    QColor ColorPalette::T() const { return d->data.field; } \
-    void ColorPalette::set##T(const QColor &c) { d->data.field = c; }
+#define COLOR_GETSET(lower, Upper, field) \
+    QColor ColorPalette::lower() const { return d->data.field; } \
+    void ColorPalette::set##Upper(const QColor &c) { d->data.field = c; }
 
-COLOR_GETSET(background, background)
-COLOR_GETSET(foreground, foreground)
-COLOR_GETSET(accent, accent)
-COLOR_GETSET(accentForeground, accentForeground)
-COLOR_GETSET(surface, surface)
-COLOR_GETSET(surfaceVariant, surfaceVariant)
-COLOR_GETSET(border, border)
-COLOR_GETSET(borderHover, borderHover)
-COLOR_GETSET(highlight, highlight)
-COLOR_GETSET(highlightForeground, highlightForeground)
-COLOR_GETSET(success, success)
-COLOR_GETSET(warning, warning)
-COLOR_GETSET(error, error)
-COLOR_GETSET(info, info)
-COLOR_GETSET(link, link)
+COLOR_GETSET(background, Background, background)
+COLOR_GETSET(foreground, Foreground, foreground)
+COLOR_GETSET(accent, Accent, accent)
+COLOR_GETSET(accentForeground, AccentForeground, accentForeground)
+COLOR_GETSET(surface, Surface, surface)
+COLOR_GETSET(surfaceVariant, SurfaceVariant, surfaceVariant)
+COLOR_GETSET(border, Border, border)
+COLOR_GETSET(borderHover, BorderHover, borderHover)
+COLOR_GETSET(highlight, Highlight, highlight)
+COLOR_GETSET(highlightForeground, HighlightForeground, highlightForeground)
+COLOR_GETSET(success, Success, success)
+COLOR_GETSET(warning, Warning, warning)
+COLOR_GETSET(error, Error, error)
+COLOR_GETSET(info, Info, info)
+COLOR_GETSET(link, Link, link)
 
 } // namespace Lingmo
