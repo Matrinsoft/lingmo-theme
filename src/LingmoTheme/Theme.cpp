@@ -119,8 +119,12 @@ AnimationSpec Theme::animation(const QString &name) const
 static bool parseColor(const QJsonValue &v, QColor &out)
 {
     if (v.isString()) {
-        out.setNamedColor(v.toString());
-        return out.isValid();
+        auto parsed = QColor::fromString(v.toString());
+        if (parsed.has_value()) {
+            out = parsed.value();
+            return true;
+        }
+        return false;
     }
     if (v.isArray()) {
         auto arr = v.toArray();
@@ -214,5 +218,3 @@ bool Theme::loadFromDir(const QString &dirPath)
 }
 
 } // namespace Lingmo
-
-#include "Theme.moc"
