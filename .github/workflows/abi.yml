@@ -1,0 +1,67 @@
+name: ABI Check
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  abi-check:
+    runs-on: ubuntu-24.04
+    container: debian:trixie
+
+    steps:
+      - name: Install git
+        run: apt-get update -qq && apt-get install -y -qq git
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install dependencies
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq \
+            cmake ninja-build g++ \
+            qt6-base-dev qt6-declarative-dev \
+            libgl1-mesa-dev abi-compliance-checker
+
+      - name: Build current
+        run: |
+          cmake -B build-current -G Ninja \
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+            -DBUILD_TESTING=OFF
+          cmake --build build-current --parallel
+          cp build-current/src/LingmoTheme/libLingmoTheme.so.1 libLingmoTheme.so.1.new
+
+      - name: Checkout base
+        run: |
+          git fetch origin ${{ github.base_ref || 'main' }}
+          git checkout FETCH_HEAD
+          cmake -B build-base -G Ninja \
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+            -DBUILD_TESTING=OFF
+          cmake --build build-base --parallel
+          cp build-base/src/LingmoTheme/libLingmoTheme.so.1 libLingmoTheme.so.1.old
+          git checkout -
+
+      - name: Compare ABI
+        run: |
+          if [ -f libLingmoTheme.so.1.old ]; then
+            abi-compliance-checker \
+              -lib LingmoTheme \
+              -old libLingmoTheme.so.1.old \
+              -new libLingmoTheme.so.1.new \
+              -report-path abi_report.html || true
+            echo "ABI report generated"
+          else
+            echo "No base reference to compare (first commit on branch)"
+          fi
+
+      - name: Upload ABI report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: abi-report
+          path: abi_report.html

@@ -40,7 +40,23 @@ if(Qt6Qml_FOUND)
     add_subdirectory(qml)
 endif()
 
+add_subdirectory(tools)
+
+if(BUILD_EXAMPLES AND Qt6Quick_FOUND)
+    add_subdirectory(examples)
+endif()
+
 if(BUILD_TESTING AND Qt6Test_FOUND)
     enable_testing()
     add_subdirectory(tests)
 endif()
+
+# Install default themes
+install(DIRECTORY data/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/LingmoTheme
+)
+
+# Install JSON schema
+install(FILES schemas/theme.schema.json
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/LingmoTheme/schemas
+)

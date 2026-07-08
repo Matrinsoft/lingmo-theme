@@ -1,3 +1,5 @@
 usr/include/LingmoTheme/*.h
 usr/lib/*/cmake/LingmoTheme/*.cmake
 usr/lib/*/libLingmoTheme.so
+usr/bin/lingmo-theme-validator
+usr/share/LingmoTheme/schemas/*.json

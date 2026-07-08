@@ -64,9 +64,12 @@ QML module providing Lingmo Theme integration for QML applications.
 %{_includedir}/LingmoTheme/
 %{_libdir}/libLingmoTheme.so
 %{_libdir}/cmake/LingmoTheme/
+%{_bindir}/lingmo-theme-validator
+%{_datadir}/LingmoTheme/schemas/
 
 %files qml
 %{_libdir}/qt6/qml/LingmoTheme/
+%{_datadir}/LingmoTheme/themes/
 
 %changelog
 * Wed Jul 08 2026 Lingmo OS Team <team@lingmo.org> - 1.0.0-1

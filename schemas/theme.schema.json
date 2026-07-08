@@ -1,0 +1,200 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://lingmo.org/schemas/theme.schema.json",
+    "title": "Lingmo Theme",
+    "description": "Schema for Lingmo Desktop theme JSON files",
+    "type": "object",
+    "properties": {
+        "version": {
+            "type": "integer",
+            "description": "Schema version number",
+            "minimum": 1,
+            "maximum": 1
+        },
+        "themeName": {
+            "type": "string",
+            "description": "Human-readable theme name"
+        },
+        "colorScheme": {
+            "type": "string",
+            "description": "Color scheme variant",
+            "enum": ["light", "dark", "highcontrast"]
+        },
+        "accentColor": {
+            "$ref": "#/$defs/hexColor",
+            "description": "Global accent color"
+        },
+        "palette": {
+            "type": "object",
+            "description": "Semantic color palette",
+            "properties": {
+                "background":        { "$ref": "#/$defs/color" },
+                "foreground":        { "$ref": "#/$defs/color" },
+                "accent":            { "$ref": "#/$defs/color" },
+                "accentForeground":  { "$ref": "#/$defs/color" },
+                "surface":           { "$ref": "#/$defs/color" },
+                "surfaceVariant":    { "$ref": "#/$defs/color" },
+                "border":            { "$ref": "#/$defs/color" },
+                "borderHover":       { "$ref": "#/$defs/color" },
+                "highlight":         { "$ref": "#/$defs/color" },
+                "highlightForeground": { "$ref": "#/$defs/color" },
+                "success":           { "$ref": "#/$defs/color" },
+                "warning":           { "$ref": "#/$defs/color" },
+                "error":             { "$ref": "#/$defs/color" },
+                "info":              { "$ref": "#/$defs/color" },
+                "link":              { "$ref": "#/$defs/color" }
+            },
+            "additionalProperties": false
+        },
+        "typography": {
+            "type": "object",
+            "description": "Typography definitions per font role",
+            "properties": {
+                "body":      { "$ref": "#/$defs/fontDefinition" },
+                "heading":   { "$ref": "#/$defs/fontDefinition" },
+                "caption":   { "$ref": "#/$defs/fontDefinition" },
+                "monospace": { "$ref": "#/$defs/fontDefinition" },
+                "ui":        { "$ref": "#/$defs/fontDefinition" },
+                "display":   { "$ref": "#/$defs/fontDefinition" }
+            },
+            "additionalProperties": false
+        },
+        "spacing": {
+            "type": "object",
+            "description": "Spacing values by integer level",
+            "patternProperties": {
+                "^[0-9]+$": { "type": "number", "minimum": 0 }
+            },
+            "additionalProperties": false
+        },
+        "radius": {
+            "type": "object",
+            "description": "Corner radii by integer level",
+            "patternProperties": {
+                "^[0-9]+$": { "$ref": "#/$defs/cornerRadii" }
+            },
+            "additionalProperties": false
+        },
+        "shadow": {
+            "type": "object",
+            "description": "Shadow definitions by elevation level name",
+            "patternProperties": {
+                "^Level[0-9]+$": { "$ref": "#/$defs/shadowDefinition" }
+            },
+            "additionalProperties": false
+        },
+        "animation": {
+            "type": "object",
+            "description": "Animation specs by name",
+            "patternProperties": {
+                ".*": { "$ref": "#/$defs/animationSpec" }
+            },
+            "additionalProperties": false
+        },
+        "elevation": {
+            "type": "object",
+            "description": "Elevation level overrides",
+            "patternProperties": {
+                "^Level[0-9]+$": {
+                    "type": "object",
+                    "properties": {
+                        "shadow": { "$ref": "#/$defs/shadowDefinition" }
+                    },
+                    "additionalProperties": false
+                }
+            },
+            "additionalProperties": false
+        },
+        "opacity": {
+            "type": "object",
+            "description": "Opacity tokens",
+            "properties": {
+                "disabled":    { "type": "number", "minimum": 0, "maximum": 1 },
+                "hover":       { "type": "number", "minimum": 0, "maximum": 1 },
+                "pressed":     { "type": "number", "minimum": 0, "maximum": 1 },
+                "dragged":     { "type": "number", "minimum": 0, "maximum": 1 },
+                "scrim":       { "type": "number", "minimum": 0, "maximum": 1 }
+            },
+            "additionalProperties": false
+        },
+        "iconTokens": {
+            "type": "object",
+            "description": "Icon theme overrides",
+            "properties": {
+                "theme": { "type": "string" },
+                "color": { "$ref": "#/$defs/hexColor" }
+            },
+            "additionalProperties": false
+        }
+    },
+    "additionalProperties": false,
+    "$defs": {
+        "hexColor": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$",
+            "description": "Hex color: #RRGGBB or #AARRGGBB"
+        },
+        "color": {
+            "oneOf": [
+                { "$ref": "#/$defs/hexColor" },
+                {
+                    "type": "array",
+                    "description": "RGB/RGBA array: [r, g, b] or [r, g, b, a]",
+                    "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 255
+                    },
+                    "minItems": 3,
+                    "maxItems": 4
+                }
+            ]
+        },
+        "fontDefinition": {
+            "type": "object",
+            "properties": {
+                "family":     { "type": "string" },
+                "pointSize":  { "type": "number", "minimum": 4, "maximum": 999 },
+                "weight":     { "type": "integer", "minimum": 100, "maximum": 1000 },
+                "lineHeight": { "type": "number", "minimum": 0.5, "maximum": 5 },
+                "letterSpacing": { "type": "number" }
+            },
+            "additionalProperties": false
+        },
+        "cornerRadii": {
+            "oneOf": [
+                { "type": "number", "minimum": 0, "description": "Uniform radius" },
+                {
+                    "type": "object",
+                    "properties": {
+                        "topLeft":     { "type": "number", "minimum": 0 },
+                        "topRight":    { "type": "number", "minimum": 0 },
+                        "bottomRight": { "type": "number", "minimum": 0 },
+                        "bottomLeft":  { "type": "number", "minimum": 0 }
+                    },
+                    "additionalProperties": false
+                }
+            ]
+        },
+        "shadowDefinition": {
+            "type": "object",
+            "properties": {
+                "color":      { "$ref": "#/$defs/color" },
+                "blurRadius": { "type": "number", "minimum": 0 },
+                "offsetX":    { "type": "number" },
+                "offsetY":    { "type": "number" },
+                "spread":     { "type": "number" }
+            },
+            "additionalProperties": false
+        },
+        "animationSpec": {
+            "type": "object",
+            "properties": {
+                "duration": { "type": "number", "minimum": 0 },
+                "easing":   { "type": "string" },
+                "delay":    { "type": "number", "minimum": 0 }
+            },
+            "additionalProperties": false
+        }
+    }
+}

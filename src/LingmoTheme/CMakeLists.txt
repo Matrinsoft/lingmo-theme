@@ -10,10 +10,12 @@ set(SOURCES
     Typography.cpp
     Metrics.cpp
     Theme.cpp
+    ThemeValidator.cpp
 )
 
 set(PUBLIC_HEADERS
     ${CMAKE_SOURCE_DIR}/include/LingmoTheme/Theme.h
+    ${CMAKE_SOURCE_DIR}/include/LingmoTheme/ThemeValidator.h
     ${CMAKE_SOURCE_DIR}/include/LingmoTheme/ColorPalette.h
     ${CMAKE_SOURCE_DIR}/include/LingmoTheme/Typography.h
     ${CMAKE_SOURCE_DIR}/include/LingmoTheme/Metrics.h
@@ -85,6 +87,7 @@ install(FILES
     ${CMAKE_SOURCE_DIR}/include/LingmoTheme/Metrics.h
     ${CMAKE_SOURCE_DIR}/include/LingmoTheme/Types.h
     ${CMAKE_SOURCE_DIR}/include/LingmoTheme/Theme.h
+    ${CMAKE_SOURCE_DIR}/include/LingmoTheme/ThemeValidator.h
     ${CMAKE_BINARY_DIR}/include/LingmoTheme/LingmoThemeVersion.h
     ${CMAKE_BINARY_DIR}/include/LingmoTheme/LingmoThemeExport.h
     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/LingmoTheme
