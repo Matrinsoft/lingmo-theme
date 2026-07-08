@@ -26,6 +26,7 @@ CMakeFiles/
 cmake_install.cmake
 compile_commands.json
 *.cmake
+!cmake/*.cmake
 
 # OS
 .DS_Store
